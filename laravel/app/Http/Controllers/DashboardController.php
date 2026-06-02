@@ -10,7 +10,7 @@ class DashboardController extends Controller
 {
     public function index()
     {
-        /** @var User $user */
+         /** @var User $user */
         $user = Auth::user();
         $tasks = $user->tasks();
 
@@ -18,10 +18,10 @@ class DashboardController extends Controller
             'stats' => [
                 'total' => $tasks->count(),
                 'pending' => $tasks->where('status', 'pending')->count(),
-                'in_progress' => $tasks->where('status', 'in_progress')->count(),
+                'in_progress' =>$tasks->where('status', 'in_progress')->count(),
                 'done' => $tasks->where('status', 'done')->count(),
             ],
             'recentTasks' => $user->tasks()->with('category')->latest()->take(5)->get(),
-        ]);
+            ]);
     }
 }
